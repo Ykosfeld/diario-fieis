@@ -1,0 +1,22 @@
+[Unit]
+Description=Livro dos FIEIS — Diário e Catálogo de Concertos
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Ajuste o usuário e os caminhos caso o usuário no Raspberry Pi não seja "pi"
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/diario-fieis
+EnvironmentFile=-/home/pi/diario-fieis/.env
+ExecStart=/home/pi/diario-fieis/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000
+Restart=on-failure
+RestartSec=5
+
+# Proteção básica para Raspberry Pi 3 (1 GB RAM)
+MemoryMax=450M
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
