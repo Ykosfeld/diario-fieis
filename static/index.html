@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7C1D2A">
+  <meta name="description" content="Livro dos FIEIS — Diário e catálogo pessoal de concertos de música clássica">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Livro dos FIEIS">
+  <title>Livro dos FIEIS</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/static/icons/favicon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/icons/favicon-32.png?v=3">
+  <link rel="shortcut icon" href="/favicon.ico?v=3">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png?v=3">
+  <link rel="stylesheet" href="/static/css/styles.css?v=5">
+</head>
+<body>
+  <!-- Overlay de Login (exibido apenas quando APP_PASSWORD está configurado) -->
+  <div id="login-overlay" class="login-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <div class="login-card">
+      <div class="brand-lockup brand-lockup-lg">
+        <img src="/static/img/eufonio.png" alt="" class="eufonio-art brand-eufonio" width="64" height="96">
+        <h1 id="login-title" class="brand-wordmark">
+          <span class="brand-line">Livro</span>
+          <span class="brand-line brand-line-mid">dos</span>
+          <span class="brand-line brand-line-fieis">FIEIS</span>
+        </h1>
+      </div>
+      <div class="fieis-monogram" aria-hidden="true"><span>F</span><span>I</span><span>E</span><span>I</span><span>S</span></div>
+      <p class="muted">Digite a senha de acesso para abrir o Livro dos FIEIS.</p>
+      <form id="login-form" class="stack-md">
+        <label class="field">
+          <span>Senha</span>
+          <input id="login-password" type="password" autocomplete="current-password" required placeholder="••••••••">
+        </label>
+        <p id="login-error" class="form-error hidden"></p>
+        <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Shell Principal (PC Sidebar + Mobile Header/Bottom Nav) -->
+  <div id="app-shell" class="app-shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <div class="sidebar-brand">
+        <a href="#diary" class="brand-lockup" aria-label="Livro dos FIEIS">
+          <img src="/static/img/eufonio.png" alt="" class="eufonio-art brand-eufonio" width="52" height="78">
+          <div class="brand-wordmark">
+            <span class="brand-line">Livro</span>
+            <span class="brand-line brand-line-mid">dos</span>
+            <span class="brand-line brand-line-fieis">FIEIS</span>
+          </div>
+        </a>
+        <div id="sidebar-stats" class="brand-subtitle brand-stats-meta">Catálogo clássico</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#diary" data-route="diary" class="nav-item active">
+          <span class="nav-icon nav-icon-diary" aria-hidden="true"></span>
+          <span>Diário</span>
+        </a>
+        <a href="#new" data-route="new" class="nav-item">
+          <span class="nav-icon nav-icon-new" aria-hidden="true"></span>
+          <span>Novo Concerto</span>
+        </a>
+        <a href="#stats" data-route="stats" class="nav-item">
+          <span class="nav-icon nav-icon-stats" aria-hidden="true"></span>
+          <span>Estatísticas</span>
+        </a>
+        <a href="#catalog" data-route="catalog" class="nav-item">
+          <span class="nav-icon nav-icon-catalog" aria-hidden="true"></span>
+          <span>Catálogo</span>
+        </a>
+        <a href="#fieis" data-route="fieis" class="nav-item">
+          <span class="nav-icon nav-icon-fieis" aria-hidden="true"></span>
+          <span>Os FIEIS</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="shortcut-hints" aria-hidden="true">
+          <span><kbd>N</kbd> Novo</span>
+          <span><kbd>/</kbd> Buscar</span>
+        </div>
+        <div class="sidebar-actions">
+          <button type="button" class="btn btn-ghost btn-sm theme-toggle" title="Alternar tema claro/escuro">
+            <span class="theme-label">Tema escuro</span>
+          </button>
+          <a href="/docs" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">API</a>
+          <button type="button" class="btn btn-ghost btn-sm logout-btn hidden">Sair</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="mobile-header">
+        <a href="#diary" class="brand-link mobile-brand-link" aria-label="Livro dos FIEIS">
+          <img src="/static/img/eufonio.png" alt="" class="eufonio-art mobile-eufonio" width="22" height="33">
+          <span class="brand-title-gothic">Livro dos <span class="brand-accent">FIEIS</span></span>
+        </a>
+        <div class="mobile-header-actions">
+          <button type="button" class="btn btn-ghost btn-icon theme-toggle" aria-label="Alternar tema" title="Alternar tema">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1Z"/></svg>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm logout-btn hidden">Sair</button>
+        </div>
+      </header>
+
+      <main id="app-view" class="app-view" tabindex="-1">
+        <div class="loading-state">Carregando Livro dos FIEIS…</div>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Menu inferior">
+      <a href="#diary" data-route="diary" class="bottom-nav-item active">
+        <span class="nav-icon nav-icon-diary" aria-hidden="true"></span>
+        <span>Diário</span>
+      </a>
+      <a href="#new" data-route="new" class="bottom-nav-item">
+        <span class="nav-icon nav-icon-new" aria-hidden="true"></span>
+        <span>Novo</span>
+      </a>
+      <a href="#stats" data-route="stats" class="bottom-nav-item">
+        <span class="nav-icon nav-icon-stats" aria-hidden="true"></span>
+        <span>Stats</span>
+      </a>
+      <a href="#catalog" data-route="catalog" class="bottom-nav-item">
+        <span class="nav-icon nav-icon-catalog" aria-hidden="true"></span>
+        <span>Catálogo</span>
+      </a>
+      <a href="#fieis" data-route="fieis" class="bottom-nav-item">
+        <span class="nav-icon nav-icon-fieis" aria-hidden="true"></span>
+        <span>FIEIS</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Containers globais -->
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+  <div id="lightbox-root" class="lightbox-root hidden" role="dialog" aria-modal="true"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script type="module" src="/static/js/app.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Livro dos FIEIS">
+  <rect width="512" height="512" rx="96" fill="#7C1D2A"/>
+  <rect x="32" y="32" width="448" height="448" rx="64" fill="none" stroke="#E5C16C" stroke-width="10" stroke-opacity="0.9"/>
+  <rect x="48" y="48" width="416" height="416" rx="50" fill="none" stroke="#E5C16C" stroke-width="3" stroke-opacity="0.45"/>
+  <!-- Pontos ornamentais nos cantos do manuscrito -->
+  <g fill="#E5C16C" fill-opacity="0.85">
+    <circle cx="72" cy="72" r="4"/>
+    <circle cx="440" cy="72" r="4"/>
+    <circle cx="72" cy="440" r="4"/>
+    <circle cx="440" cy="440" r="4"/>
+  </g>
+  <!-- Silhueta estilizada de eufônio -->
+  <g fill="none" stroke="#FAF8F4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Campana preenchida até a curva inferior -->
+    <path d="M 214 92 L 372 92 C 334 114, 326 154, 322 214 L 318 320 C 314 392, 268 426, 206 426 C 148 426, 118 386, 118 318 L 136 318 C 136 372, 162 404, 206 404 C 254 404, 286 374, 288 318 L 288 214 C 286 150, 272 114, 214 92 Z" fill="#FAF8F4" stroke="none"/>
+    <!-- Anel dourado na campana -->
+    <line x1="286" y1="306" x2="320" y2="306" stroke="#7C1D2A" stroke-width="5"/>
+    <line x1="286" y1="306" x2="320" y2="306" stroke="#E5C16C" stroke-width="3"/>
+    <!-- Volta principal e tubos internos -->
+    <path d="M 127 318 L 127 196 C 127 146, 154 122, 186 122 C 218 122, 238 148, 238 192 L 238 294 C 238 326, 220 342, 198 342 C 176 342, 162 326, 162 294 L 162 212" stroke-width="19"/>
+    <path d="M 162 216 C 162 184, 238 184, 238 216" stroke-width="12"/>
+    <!-- 3 pistões verticais -->
+    <g fill="#FAF8F4" stroke="#7C1D2A" stroke-width="2.5">
+      <rect x="171" y="180" width="15" height="84" rx="4"/>
+      <rect x="192.5" y="180" width="15" height="84" rx="4"/>
+      <rect x="214" y="180" width="15" height="84" rx="4"/>
+    </g>
+    <!-- Botões e hastes dos pistões -->
+    <g stroke="#FAF8F4" stroke-width="4.5">
+      <line x1="178.5" y1="180" x2="178.5" y2="162"/>
+      <line x1="200" y1="180" x2="200" y2="162"/>
+      <line x1="221.5" y1="180" x2="221.5" y2="162"/>
+      <line x1="172" y1="162" x2="185" y2="162" stroke-width="5.5"/>
+      <line x1="193.5" y1="162" x2="206.5" y2="162" stroke-width="5.5"/>
+      <line x1="215" y1="162" x2="228" y2="162" stroke-width="5.5"/>
+    </g>
+    <!-- Tubo do bocal (leadpipe) e bocal à direita -->
+    <path d="M 232 212 C 254 212, 260 176, 286 176 L 374 176" stroke-width="8"/>
+    <path d="M 374 176 L 394 167 L 394 185 Z" fill="#FAF8F4" stroke="none"/>
+  </g>
+</svg>
